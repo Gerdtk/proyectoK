@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+    <title>prueba 1</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    </head>
+    <link rel="stylesheet" href="index.css">
+
+    <body>
+        <header>
+            <h1> proyecto k</h1>
+        </header>
+        <br>
+        <main id="Butt">
+            <section id="radioB" aria-labelledby="presentacion">
+                <h2 id="titulo">Estado</h2>
+                <form method="post">
+                    <label id="estado">SELECCIONA EL ESTADO DE TU AUTO</label>
+
+                    <br>
+                    <label class="opcion">
+                    <input type="radio" id="danado" name="estadoAuto" aria-selected="true">Danado
+                    <span class="container">
+                        <img src="./assets/dañado.png" class="icono">
+                    </span>
+                    </label>
+                    <br>
+
+                    <label class="opcion">
+                    <input type="radio" id="raspado" name="estadoAuto">
+                    <span class="container">
+                        <img src="./assets/dañado.png" class="icono">
+                    </span>
+                    </label>
+                    <br>
+
+                    <label class="opcion">
+                    <input type="radio" id="tiempo" name="estadoAuto">solo danado por el tiempo
+                    <span class="container">
+                        <img src="./assets/dañado.png" class="icono">
+                    </span>
+                    </label>
+                    <br>
+
+                    <label class="opcion">
+                    <input type="radio" id="limpio" name="estadoAuto"> limpio solo limpieza
+                    <span class="container">
+                        <img src="./assets/dañado.png" class="icono">
+                    </span>
+                    </label>
+                
+            </section>
+            <section id="sizeB" aria-labelledby="size">
+                <h2 id="titulo">Tamaños</h2>
+                <form method="post">
+                    <label id="estado">SELECCIONA EL ESTADO DE TU AUTO</label>
+
+                    <br>
+                    <label class="opcion">
+                    <input type="radio" id="Hatch" name="sizeAuto" value="xs" aria-selected="true">
+                    <span class="container">
+                        <img src="./assets/hatch.svg" class="icono">
+                    </span>
+                    </label>
+                    <br>
+
+                    <label class="opcion">
+                    <input type="radio" id="Sedan" name="sizeAuto" value="s">
+                    <span class="container">
+                        <img src="./assets/sedan.svg" class="icono">
+                    </span>
+                    </label>
+                    <br>
+
+                    <label class="opcion">
+                    <input type="radio" id="Suv" name="sizeAuto" value="M">
+                    <span class="container">
+                        <img src="./assets/Suv.svg" class="icono">
+                    </span>
+                    </label>
+                    <br>
+
+                    <label class="opcion">
+                    <input type="radio" id="Pickup" name="sizeAuto" value="G"> 
+                    <span class="container">
+                        <img src="./assets/pickup.svg" class="icono">
+                    </span>
+                    </label>
+                    <br>
+
+                    <label class="opcion">
+                    <input type="radio" id="BigSuv" name="sizeAuto" value="BG">
+                    <span class="container">
+                        <img src="./assets/Big suv.svg" class="icono">
+                    </span>
+                    </label>
+                    <br>
+
+                </form>
+            </section>
+            <section>
+                <form method="post">
+                <h3>
+                    extras
+                    <label class="opcion">
+                    <input type="radio" id="imagen" value="1">
+                    <span class="container">
+                        <img src="./assets/spray.svg" alt="spray" class="icono">
+                    </span>
+                    </label>
+                </h3>
+                </form>
+            </section>
+        </main>
+        <br>
+
+        <input type="button" name="volador" id="volador">
+        <div name="bill" id="bill">
+            <H5>cuenta</H5>
+            <p name="cuenta">
+                Tu importe total, es: $<span id="total">0</span></p> <!--esto solo es un ejemplo-->
+            <p> importe 1</p><br>
+            <p> importe 2</p><br>
+            <p> extra 1</p><br>
+            <p> extra 2</p><br>
+            <input type="button" id="pdf"> 
+            <input type="button" id="Whats">
+        </div>
+
+        <footer>
+            <small>© <span id="year">2025</span> Proyecto K <i>by kukulcan</i></small>
+        </footer>
+        <script src="index.js" defer></script>
+
+    </body>
+</html>
