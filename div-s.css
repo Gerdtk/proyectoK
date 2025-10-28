@@ -1,0 +1,43 @@
+
+/* === DIV BILL (oculto al inicio) === */
+#bill {
+  position: fixed;
+  top: 100px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  padding: 1rem;
+  width: 260px;
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.3s ease, right 0.3s ease;
+}
+#bill.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+#bill.left {
+  right: calc(60px + 20px);
+  left: auto;
+}
+#bill.right {
+  left: calc(60px + 20px);
+  right: auto;
+}
+#bill p {
+  margin: 0.4rem 0;
+  font-size: 0.95rem;
+  color: #111;
+}
+#bill hr {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  margin: 0.8rem 0;
+}

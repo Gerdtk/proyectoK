@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+  /* === CONTEXTO GLOBAL === */
+body {
+  background: radial-gradient(circle at 20% 20%, #141414, #0b0b0b);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* === GRID PRINCIPAL === */
+.escena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 900px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.zona-izq {
+  background: linear-gradient(
+    to right,
+    #0b0b0b 90%, 
+    rgba(11, 11, 11, 0.85) 95%, 
+    transparent 100%
+  );
+  height: 100%;
+  z-index: 4;
+}
+
+.zona-der {
+  background: linear-gradient(
+    to left,
+    #0b0b0b 90%, 
+    rgba(11, 11, 11, 0.85) 95%, 
+    transparent 100%
+  );
+  height: 100%;
+  z-index: 4;
+}
+
+
+/* === WRAPPER CENTRAL === */
+.wrapper {
+  display: grid;
+  grid-template-columns: 20px 10px 1fr 10px 20px;
+  grid-template-rows: 10px 1fr 10px;
+  position: relative;
+  width: 900px;
+  aspect-ratio: 16/9;
+  border-radius: 22px;
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* === CAPAS INTERNAS === */
+.capa-fondo {
+  position: absolute;
+  inset: 0;
+  background: #0b0b0b;
+  border-radius: 22px;
+  z-index: 0;
+}
+
+.capa-borde {
+  position: absolute;
+  inset: 2px;
+  border-radius: 20px;
+  border: 4px solid rgba(230, 200, 120, 0.5);
+  z-index: 1;
+}
+
+.capa-luz {
+  grid-column: 1 / 5; /* sólo recorre el canal central y los bordes */
+  grid-row: 1 / 4;
+  border-radius: inherit;
+  background: linear-gradient(100deg,
+  transparent 0%,
+  rgba(255,215,0,0.8) 48%,
+  transparent 52%
+  );
+  animation: luzPrecisa 12s cubic-bezier(0.45, 0.0, 0.2, 1) infinite;
+  filter: blur(0.5px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+main {
+  position: absolute;
+  inset: 6px;
+  border-radius: 18px;
+  background: #101010;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+/* === ANIMACIÓN === */
+@keyframes luzPrecisa { 
+ 0%   { transform: translate(-20px, -10px); opacity:.3; }
+  50%  { opacity:.9; }
+  100% { transform: translate(calc(100% - 5px), 10px); opacity:.3; }
+}
+
+/* === BOTÓN === */
+#btn-prueba {
+  background: #5c6670;
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+
+
+</style>
+</head>
+<body>
+<div class="escena">
+  <div class="zona-izq"></div>
+    <div class="wrapper">
+      <div class="capa-fondo"></div>
+      <div class="capa-borde"></div>
+      <div class="capa-luz"></div>
+      <main>
+        <button id="btn-prueba">Botón de prueba</button>
+      </main>
+    </div>
+    <div class="zona-der"></div>
+  </div>
+</div>
+
+</body>
+
+</html>
